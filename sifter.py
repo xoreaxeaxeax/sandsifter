@@ -679,7 +679,10 @@ class Gui:
             time.sleep(self.TIME_SLICE)
 
 def get_cpu_info():
-    with open("/proc/cpuinfo", "r") as f:
+    cpuinfo = "/proc/cpuinfo"
+    if os.uname()[0] == "FreeBSD":
+        cpuinfo = "/compat/linux" + cpuinfo
+    with open(cpuinfo, "r") as f:
         cpu = [l.strip() for l in f.readlines()[:7]]
     return cpu
 
